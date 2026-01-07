@@ -1,0 +1,42 @@
+[gd_scene load_steps=2 format=3 uid="uid://02wrphquy11u"]
+
+[ext_resource type="Script" uid="uid://cmevundrwgo5e" path="res://ui/right_menu.gd" id="1_y80h5"]
+
+[node name="RightMenu" type="Panel"]
+custom_minimum_size = Vector2(0, 400)
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("1_y80h5")
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="ShowManaRoom" type="Button" parent="GridContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mana Room"
+
+[node name="ShowReserch" type="Button" parent="GridContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reserch
+"

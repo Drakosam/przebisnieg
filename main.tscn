@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://c3qb2b1jgp1jo"]
+
+[ext_resource type="Script" uid="uid://qniqcfpk8mdi" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://i4qxlff1p3ge" path="res://ui/top_menu.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b5p5au46qkl8f" path="res://ui/pop_up_menu.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://02wrphquy11u" path="res://ui/right_menu.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b1werurwgn1o5" path="res://view/main_view.tscn" id="5_lquwl"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_0xm2m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TopMenu" parent="CanvasLayer" instance=ExtResource("1_ig7tw")]
+
+[node name="PopUpMenu" parent="CanvasLayer" instance=ExtResource("3_h2yge")]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RightMenu" parent="CanvasLayer/Control" instance=ExtResource("4_1bvp3")]
+layout_mode = 1
+
+[node name="MainView" parent="CanvasLayer/Control" instance=ExtResource("5_lquwl")]
+layout_mode = 1
+offset_right = -400.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.2
+
+[connection signal="show_pop_up_menu" from="CanvasLayer/TopMenu" to="." method="_on_top_menu_show_pop_up_menu"]
+[connection signal="show_main_view" from="CanvasLayer/PopUpMenu" to="." method="_on_pop_up_menu_show_main_view"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
